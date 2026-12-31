@@ -1,0 +1,20 @@
+name: Treinar cerebro NX
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 1"
+jobs:
+  treinar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Treinar pacote de cerebro
+        run: python3 treino/treinar_cerebro.py
+      - name: Publicar cerebro treinado
+        uses: actions/upload-artifact@v4
+        with:
+          name: cerebro-nx
+          path: cerebro-nx.txt
